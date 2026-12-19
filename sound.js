@@ -32,7 +32,7 @@ const skiSound = (() => {
     try {
       const audio = engine();
       await audio.resume();
-      if (!loading) loading = fetch(new URL('audio/huettenpolka.mp3?v=3', document.baseURI)).then(r => {if (!r.ok) throw Error('Musikdatei fehlt'); return r.arrayBuffer();}).then(b => audio.decodeAudioData(b)).catch(error => {loading = null; throw error;});
+      if (!loading) loading = fetch(new URL('audio/huetten-brass.mp3?v=4', document.baseURI)).then(r => {if (!r.ok) throw Error('Musikdatei fehlt'); return r.arrayBuffer();}).then(b => audio.decodeAudioData(b)).catch(error => {loading = null; throw error;});
       const [track, decoded] = await Promise.all([loading,decodeSaved()]);
       if (id !== run || muted || document.hidden || !playing || music) return;
       clips = decoded;
